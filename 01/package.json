@@ -1,0 +1,17 @@
+{
+  "name": "ai-ghms-telemetry-validator",
+  "version": "1.0.0",
+  "description": "Telemetry validation module for AI Greenhouse Management System (AI-GHMS)",
+  "type": "module",
+  "main": "src/validators/tempValidator.js",
+  "scripts": {
+    "test": "mocha \"test/**/*.test.js\""
+  },
+  "keywords": ["agrotech", "telemetry", "unit-testing", "mocha", "chai", "iot"],
+  "author": "Dzmitry Nekrash 23LR",
+  "license": "MIT",
+  "devDependencies": {
+    "chai": "^5.1.1",
+    "mocha": "^10.4.0"
+  }
+}
