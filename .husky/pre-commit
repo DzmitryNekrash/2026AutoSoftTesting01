@@ -1,0 +1,2 @@
+#!/usr/bin/env sh
+cd 02 && npm run lint && npm run test:cli

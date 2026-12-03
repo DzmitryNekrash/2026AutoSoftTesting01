@@ -1,0 +1,29 @@
+{
+  "name": "practice-task-2-testing-infra",
+  "version": "1.0.0",
+  "description": "Unit Testing Part 2: ESM, Babel, ESLint, c8, Husky, GitLab CI",
+  "type": "module",
+  "main": "src/taskManager.js",
+  "scripts": {
+    "test": "mocha --require @babel/register --reporter mochawesome --reporter-options reportDir=mochawesome-report,reportFilename=index,quiet=true",
+    "test:cli": "mocha --require @babel/register",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "coverage": "c8 npm run test:cli",
+    "coverage:check": "c8 check-coverage --lines 80 --functions 80 --branches 80",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.26.0",
+    "@babel/preset-env": "^7.26.0",
+    "@babel/register": "^7.25.9",
+    "@eslint/js": "^9.15.0",
+    "c8": "^10.1.2",
+    "chai": "^5.1.2",
+    "eslint": "^9.15.0",
+    "globals": "^15.12.0",
+    "husky": "^9.1.7",
+    "mocha": "^10.8.2",
+    "mochawesome": "^7.1.3"
+  }
+}
