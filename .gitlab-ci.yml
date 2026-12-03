@@ -1,0 +1,31 @@
+image: node:20-alpine
+
+stages:
+  - lint
+  - test
+
+cache:
+  key: ${CI_COMMIT_REF_SLUG}
+  paths:
+    - 02/node_modules/
+
+before_script:
+  - cd 02
+  - npm ci
+
+eslint_check:
+  stage: lint
+  script:
+    - npm run lint
+
+unit_tests_and_coverage:
+  stage: test
+  script:
+    - npm run coverage
+    - npm run coverage:check
+  artifacts:
+    when: always
+    paths:
+      - 02/coverage/
+    expire_in: 1 week
+
