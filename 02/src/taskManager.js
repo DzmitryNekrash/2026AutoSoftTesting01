@@ -1,18 +1,17 @@
-const unused = 123;
 export class TaskManager {
   constructor() {
     this.tasks = [];
     this.nextId = 1;
   }
 
-  addTask(title, priority = "medium") {
-    if (typeof title !== "string" || title.trim().length === 0) {
-      throw new Error("Task title must be a non-empty string");
+  addTask(title, priority = 'medium') {
+    if (typeof title !== 'string' || title.trim().length === 0) {
+      throw new Error('Task title must be a non-empty string');
     }
 
-    const validPriorities = ["low", "medium", "high"];
+    const validPriorities = ['low', 'medium', 'high'];
     if (!validPriorities.includes(priority)) {
-      throw new Error("Invalid priority. Use low, medium, or high");
+      throw new Error('Invalid priority. Use low, medium, or high');
     }
 
     const task = {
@@ -27,8 +26,8 @@ export class TaskManager {
   }
 
   completeTask(id) {
-    if (typeof id !== "number" || id <= 0) {
-      throw new Error("Invalid task ID");
+    if (typeof id !== 'number' || id <= 0) {
+      throw new Error('Invalid task ID');
     }
 
     const task = this.tasks.find((t) => t.id === id);
